@@ -1,0 +1,8 @@
+{
+  "name": "Chashma-Sar Consulting",
+  "description": "Climate, water, disaster risk reduction, hydrological modelling, and remote sensing consultancy for Afghanistan — operating a 51-index multi-hazard intelligence platform across 34 provinces and 400+ districts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "chashma-sar-inquiries",
+  "main": "worker/inquiries.ts",
+  "compatibility_date": "2026-09-16",
+  "workers_dev": false,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [{ "name": "INQUIRY_WRITES", "class_name": "InquiryWrite" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["InquiryWrite"] }]
+}
