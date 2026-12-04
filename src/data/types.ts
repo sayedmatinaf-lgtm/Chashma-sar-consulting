@@ -250,8 +250,6 @@ export interface SiteContent {
     phone: string;
     address: string;
     regionLine: string;
-    license: string;
-    tin: string;
     cards: {
       title: string;
       value: string;
@@ -287,8 +285,6 @@ export interface SiteContent {
     homeSubheading: string;
     phoneLabel: string;
     addressLabel: string;
-    licenseLabel: string;
-    tinLabel: string;
     formTitle: string;
     orgLabel: string;
     emailInputLabel: string;

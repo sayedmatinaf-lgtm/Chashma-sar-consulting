@@ -58,9 +58,6 @@ export function Footer({ content }: FooterProps) {
 
         <div className="mt-6 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#C7DFD1]">
           <span>{content.footer.rights}</span>
-          <span className="tabular-nums">
-            {content.contact.license} · {content.contact.tin}
-          </span>
         </div>
       </div>
     </footer>

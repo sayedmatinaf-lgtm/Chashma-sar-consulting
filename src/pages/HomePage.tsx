@@ -11,8 +11,6 @@ import {
   Calendar,
   Compass,
   Droplet,
-  FileBadge,
-  FileText,
   GraduationCap,
   Layers,
   Mail,
@@ -504,31 +502,6 @@ export function HomePage({
                   <dt className="sr-only">{content.contact.addressLabel}</dt>
                   <dd className="font-medium text-[#0C2340]">
                     {content.contact.address}
-                  </dd>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <FileBadge
-                    className="w-4 h-4 text-[#56B317] shrink-0"
-                    aria-hidden="true"
-                  />
-                  <dt className="sr-only">{content.contact.licenseLabel}</dt>
-                  <dd className="font-medium text-[#0C2340] tabular-nums">
-                    {content.contact.license}
-                  </dd>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <FileText
-                    className="w-4 h-4 text-[#56B317] shrink-0"
-                    aria-hidden="true"
-                  />
-                  <dt className="sr-only">{content.contact.tinLabel}</dt>
-                  <dd
-                    dir="ltr"
-                    className="font-medium text-[#0C2340] tabular-nums inline-block"
-                  >
-                    {content.contact.tin}
                   </dd>
                 </div>
               </dl>

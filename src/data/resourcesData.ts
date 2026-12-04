@@ -595,7 +595,7 @@ export const DIGITAL_SOLUTIONS_DATA = {
     description:
       'We also support private sector clients who need environmental data integrated with their operational and investment decisions across Afghanistan and the region.',
     points: [
-      'Site screening reports covering terrain, water availability, seismic setting and hazard exposure for a licence area or a proposed plant.',
+      'Site screening reports covering terrain, water availability, seismic setting and hazard exposure for a proposed plant.',
       'Flood and landslide screening for factories, roads, canals, substations and solar farms, for use in design, siting and insurance decisions.',
       'Operational dashboards for companies watching several sites at once: water levels, weather risk, dust conditions and asset status on one screen.',
     ],

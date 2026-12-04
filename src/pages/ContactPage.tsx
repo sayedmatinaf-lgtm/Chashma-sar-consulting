@@ -8,12 +8,9 @@ import { useMemo } from 'react';
 import {
   AlertCircle,
   ExternalLink,
-  FileBadge,
-  FileText,
   Mail,
   MapPin,
   Phone,
-  ShieldCheck,
 } from 'lucide-react';
 import { SiteContent } from '../data/content';
 import { ABOUT_OVERVIEW } from '../data/aboutData';
@@ -217,70 +214,26 @@ export function ContactPage({
               </dl>
             </div>
 
-            {/* Official Registration & Official Channels Card */}
+            {/* Official Channels Card */}
             <div className="bg-[#094A25] rounded-2xl p-6 sm:p-7 text-white">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#9EE04B]">
-                <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Registered Consultancy</span>
+              <div className="text-xs font-semibold text-[#C7DFD1] mb-2.5">
+                Official Updates &amp; Profiles
               </div>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#E2F0E8]">
-                {ABOUT_OVERVIEW.registrationLine}
-              </p>
-
-              <dl className="mt-4 pt-4 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="flex items-center gap-2">
-                  <FileBadge
-                    className="w-4 h-4 text-[#84CC16] shrink-0"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="text-[#C7DFD1]">
-                      {content.contact.licenseLabel}
-                    </dt>
-                    <dd className="font-bold text-white tabular-nums">
-                      {content.contact.license}
-                    </dd>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <FileText
-                    className="w-4 h-4 text-[#84CC16] shrink-0"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="text-[#C7DFD1]">
-                      {content.contact.tinLabel}
-                    </dt>
-                    <dd
-                      dir="ltr"
-                      className="font-bold text-white tabular-nums inline-block"
-                    >
-                      {content.contact.tin}
-                    </dd>
-                  </div>
-                </div>
-              </dl>
-
-              <div className="mt-5 pt-4 border-t border-white/15">
-                <div className="text-xs font-semibold text-[#C7DFD1] mb-2.5">
-                  Official Updates &amp; Profiles
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                  {BULLETINS_PAGE_DATA.subscription.channels.map((channel) => (
-                    <a
-                      key={channel.label}
-                      data-stagger
-                      href={channel.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors focus-ring"
-                    >
-                      <SocialIcon platform={channel.label} className="w-3.5 h-3.5 text-[#84CC16]" />
-                      <span>{channel.label}</span>
-                      <ExternalLink className="w-3 h-3 opacity-80" aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
+              <div className="flex flex-wrap gap-2.5">
+                {BULLETINS_PAGE_DATA.subscription.channels.map((channel) => (
+                  <a
+                    key={channel.label}
+                    data-stagger
+                    href={channel.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors focus-ring"
+                  >
+                    <SocialIcon platform={channel.label} className="w-3.5 h-3.5 text-[#84CC16]" />
+                    <span>{channel.label}</span>
+                    <ExternalLink className="w-3 h-3 opacity-80" aria-hidden="true" />
+                  </a>
+                ))}
               </div>
             </div>
           </aside>

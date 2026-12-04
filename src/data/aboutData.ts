@@ -60,8 +60,6 @@ export const ABOUT_OVERVIEW = {
   lead: "Chashma-Sar operates Afghanistan's multi-hazard climate and water intelligence platform — 51 satellite-based indices covering all 34 provinces and 400+ districts. We deliver climate vulnerability assessments, disaster risk reduction, water resources management, hydrological modelling, and remote sensing analysis for UN agencies, INGOs, government, and the private sector.",
   secondaryLead:
     'Evidence-based engineering, climate intelligence, and spatial analysis across all 34 provinces of Afghanistan.',
-  registrationLine:
-    'Officially Registered — Ministry of Industry and Commerce, Afghanistan · License #98486 · TIN: 9027757989',
   headquarters: 'Imam Fakhr St., Herat City, Afghanistan',
   email: 'info@chashma-sar.com',
   phone: '+93 796 645 685',

@@ -115,13 +115,9 @@ export interface SiteContent {
     emailLabel: string;
     phoneLabel: string;
     addressLabel: string;
-    licenseLabel: string;
-    tinLabel: string;
     email: string;
     phone: string;
     address: string;
-    license: string;
-    tin: string;
     formTitle: string;
     nameLabel: string;
     orgLabel: string;
@@ -526,13 +522,9 @@ export const SITE_CONTENT: SiteContent = {
       emailLabel: 'Email',
       phoneLabel: 'Phone',
       addressLabel: 'Office Address',
-      licenseLabel: 'Registration',
-      tinLabel: 'Tax Identification',
       email: 'info@chashma-sar.com',
       phone: '+93 796 645 685',
       address: 'Imam Fakhr St., Herat City, Afghanistan',
-      license: 'License #98486',
-      tin: 'TIN: 9027757989',
       formTitle: 'Request Technical Proposal',
       nameLabel: 'Full Name',
       orgLabel: 'Organization (UN Agency, INGO, Government, or Private Sector)',

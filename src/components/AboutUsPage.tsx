@@ -6,7 +6,6 @@ import {
   Compass,
   Droplets,
   ExternalLink,
-  FileBadge,
   FileText,
   GraduationCap,
   Layers,
@@ -199,15 +198,6 @@ export function AboutUsPage({ content, onNavigate }: AboutUsPageProps) {
                 />
                 <span className="font-semibold text-[#0C2340]">
                   {ABOUT_OVERVIEW.headquarters}
-                </span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <FileBadge
-                  className="w-4 h-4 text-[#0095D9] shrink-0 mt-0.5"
-                  aria-hidden="true"
-                />
-                <span className="tabular-nums">
-                  {ABOUT_OVERVIEW.registrationLine}
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-xs">
