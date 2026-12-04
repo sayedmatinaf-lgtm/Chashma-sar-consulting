@@ -4,6 +4,7 @@ import { forwardInquiry } from './apps-script';
 import type { AppsScriptConfig } from './apps-script';
 
 interface Env extends AppsScriptConfig {
+  ASSETS: { fetch(request: Request): Promise<Response> };
   INQUIRY_ALLOWED_ORIGIN: string;
   INQUIRY_WRITES: { getByName(name: string): { fetch(request: Request): Promise<Response> } };
 }
@@ -65,6 +66,7 @@ async function parseInquiry(request: Request): Promise<InquirySubmission | null>
 export default {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url);
+    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     if (url.pathname !== INQUIRY_PATH) return reply(404, 'not_found');
     if (request.method !== 'POST') return reply(405, 'method_not_allowed');
     if (!env.INQUIRY_ALLOWED_ORIGIN) return reply(503, 'unavailable');

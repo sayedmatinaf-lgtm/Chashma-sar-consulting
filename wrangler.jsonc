@@ -1,9 +1,16 @@
 {
-  "name": "chashma-sar-inquiries",
+  "name": "chashma-sar-consulting",
   "main": "worker/inquiries.ts",
   "compatibility_date": "2026-09-16",
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
+  "keep_vars": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
   "durable_objects": {
     "bindings": [{ "name": "INQUIRY_WRITES", "class_name": "InquiryWrite" }]
   },
