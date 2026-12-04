@@ -1,9 +1,9 @@
 import { INQUIRY_PATH, inquiryEmailPattern, inquiryLimits } from '../src/data/inquiry';
 import type { InquiryDraft, InquirySubmission } from '../src/data/inquiry';
-import { connectToSheet } from './google-sheets';
-import type { SheetsConfig } from './google-sheets';
+import { forwardInquiry } from './apps-script';
+import type { AppsScriptConfig } from './apps-script';
 
-interface Env extends SheetsConfig {
+interface Env extends AppsScriptConfig {
   INQUIRY_ALLOWED_ORIGIN: string;
   INQUIRY_WRITES: { getByName(name: string): { fetch(request: Request): Promise<Response> } };
 }
@@ -16,7 +16,6 @@ interface WriteState {
 interface WriteStorage {
   get(key: string): Promise<WriteState | undefined>;
   put(key: string, value: WriteState): Promise<void>;
-  delete(key: string): Promise<boolean>;
 }
 
 const maxBodyBytes = 48 * 1024;
@@ -75,8 +74,7 @@ export default {
     if (request.headers.get('Content-Type')?.split(';')[0].trim() !== 'application/json') {
       return reply(415, 'unsupported_content_type');
     }
-    if (!env.GOOGLE_SERVICE_ACCOUNT_EMAIL || !env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY ||
-        !env.GOOGLE_SHEETS_SPREADSHEET_ID || !env.GOOGLE_SHEETS_TAB_NAME) {
+    if (!env.APPS_SCRIPT_WEB_APP_URL || !env.APPS_SCRIPT_SHARED_SECRET) {
       return reply(503, 'unavailable');
     }
     const inquiry = await parseInquiry(request);
@@ -118,19 +116,9 @@ export class InquiryWrite {
     if (previous && previous.digest !== digest) return reply(409, 'submission_conflict');
     if (previous?.saved) return reply(200, 'saved');
 
-    const sheet = await connectToSheet(this.env);
-    if (previous) {
-      // A lost response can mean Google committed the append. Only a matching row resolves it.
-      if (!(await sheet.contains(inquiry.submissionId))) return reply(503, 'unconfirmed');
-    } else {
-      await storage.put('write', { digest, saved: false });
-      const result = await sheet.append(inquiry);
-      if (result === 'rejected') {
-        await storage.delete('write');
-        return reply(503, 'unavailable');
-      }
-      if (result !== 'saved') return reply(503, 'unconfirmed');
-    }
+    if (!previous) await storage.put('write', { digest, saved: false });
+    // Apps Script checks the ID under its lock before appending, including after a lost response.
+    if (!(await forwardInquiry(this.env, inquiry))) return reply(503, 'unconfirmed');
     await storage.put('write', { digest, saved: true });
     return reply(200, 'saved');
   }
